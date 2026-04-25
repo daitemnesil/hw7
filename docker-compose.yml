@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: shop_db
+      POSTGRES_PASSWORD: admin_password
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - shop_net
+
+  app:
+    build: .
+    volumes:
+      - ./logs:/app/logs
+    env_file: .env
+    stdin_open: true  
+    tty: true
+    depends_on:
+      - db
+    networks:
+      - shop_net
+
+networks:
+  shop_net:

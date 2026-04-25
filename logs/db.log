@@ -1,0 +1,63 @@
+2026-04-18 13:14:11,744 - Ошибка подключения: connection to server at "db" (172.20.0.2), port 5432 failed: FATAL:  password authentication failed for user "root"
+
+2026-04-18 13:15:48,374 - Ошибка подключения: connection to server at "db" (172.20.0.2), port 5432 failed: FATAL:  password authentication failed for user "root"
+
+2026-04-18 13:18:43,442 - Ошибка подключения: connection to server at "db" (172.20.0.2), port 5432 failed: fe_sendauth: no password supplied
+
+2026-04-18 13:19:18,757 - Пользователь shop_user подключился.
+2026-04-18 13:22:37,445 - SELECT Error: Недопустимая колонка
+2026-04-18 13:24:40,318 - 'utf-8' codec can't encode character '\udcd1' in position 1: surrogates not allowed
+2026-04-18 13:28:30,522 - Пользователь shop_user подключился.
+2026-04-18 13:28:55,252 - SELECT Error: Недопустимая колонка
+2026-04-18 13:29:21,760 - SELECT Error: Недопустимая колонка
+2026-04-18 15:48:09,088 - Пользователь shop_user подключился.
+2026-04-18 15:53:50,694 - Ошибка подключения: connection to server at "db" (172.20.0.2), port 5432 failed: fe_sendauth: no password supplied
+
+2026-04-18 15:54:00,874 - Пользователь shop_user подключился.
+2026-04-18 15:59:58,948 - Ошибка подключения: 'utf-8' codec can't encode character '\udcd1' in position 24: surrogates not allowed
+2026-04-18 16:00:10,938 - Пользователь shop_user подключился.
+2026-04-18 16:04:09,386 - Ошибка подключения: connection to server at "db" (172.18.0.2), port 5432 failed: FATAL:  password authentication failed for user "ырshop_user"
+
+2026-04-18 16:04:32,105 - Пользователь shop_user подключился.
+2026-04-18 16:18:08,435 - Пользователь shop_user подключился.
+2026-04-18 16:27:14,317 - Ошибка подключения: 'utf-8' codec can't encode character '\udcd1' in position 23: surrogates not allowed
+2026-04-18 16:27:25,347 - Пользователь shop_user подключился.
+2026-04-18 16:35:30,827 - Ошибка подключения: connection to server at "db" (172.18.0.2), port 5432 failed: FATAL:  password authentication failed for user "ыshop_user"
+
+2026-04-18 16:35:42,786 - Пользователь shop_user подключился.
+2026-04-18 16:38:29,683 - Пользователь shop_user подключился.
+2026-04-18 16:39:05,220 - permission denied for table categories
+
+2026-04-18 16:39:40,992 - Пользователь postgres подключился.
+2026-04-18 16:39:55,482 - duplicate key value violates unique constraint "categories_name_key"
+DETAIL:  Key (name)=(Clothes) already exists.
+
+2026-04-18 16:48:11,450 - 'utf-8' codec can't encode character '\udcd0' in position 0: surrogates not allowed
+2026-04-18 16:49:01,775 - Ошибка подключения: connection to server at "db" (172.18.0.2), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+2026-04-18 16:49:14,904 - Ошибка подключения: connection to server at "db" (172.18.0.2), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+2026-04-18 16:49:46,780 - Пользователь postgres подключился.
+2026-04-18 16:50:52,139 - duplicate key value violates unique constraint "categories_name_key"
+DETAIL:  Key (name)=(Accessories) already exists.
+
+2026-04-18 16:53:02,826 - Пользователь postgres подключился.
+2026-04-18 16:53:48,796 - column "category_id" of relation "categories" does not exist
+LINE 1: UPDATE "categories" SET "category_id" = 'Test' WHERE id = '6...
+                                ^
+
+2026-04-18 16:56:36,605 - duplicate key value violates unique constraint "categories_name_key"
+DETAIL:  Key (name)=(tttttttt) already exists.
+
+2026-04-18 17:01:48,346 - Пользователь postgres подключился.
+2026-04-25 00:02:32,787 - Пользователь shop_user подключился.
+2026-04-25 06:54:08,546 - Пользователь shop_user подключился.
+2026-04-25 07:33:49,146 - Ошибка подключения: connection to server at "db" (172.18.0.2), port 5432 failed: FATAL:  password authentication failed for user "ырshop_user"
+
+2026-04-25 07:34:03,403 - Пользователь shop_user подключился.
+2026-04-25 08:30:49,497 - Ошибка вставки: permission denied for table products
+
+2026-04-25 08:34:04,420 - SELECT Error: column "email" does not exist
+LINE 1: SELECT * FROM "products" WHERE "email" = 'anna@example.com'
+                                       ^
+
