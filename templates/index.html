@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Главная</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .menu a { display: block; padding: 10px; margin: 10px 0; background: #007bff; color: white; text-decoration: none; text-align: center; border-radius: 5px; }
+        .menu a:hover { background: #0056b3; }
+        .logout { margin-top: 20px; text-align: right; }
+        .logout a { color: red; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h2>Управление БД магазина</h2>
+    <h3>Добро пожаловать, {{ username }}!</h3>
+    
+    <div class="menu">
+        <a href="/view">Просмотр таблиц</a>
+        <a href="/add">Добавление записей</a>
+        <a href="/update">Обновление записей</a>
+    </div>
+    
+    <div class="logout">
+        <a href="/logout">Выход</a>
+    </div>
+</body>
+</html>

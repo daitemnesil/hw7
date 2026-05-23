@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Обновление записей</title>
+    <style>
+        body { font-family: Arial; max-width: 500px; margin: 50px auto; padding: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+        input, select { padding: 8px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+        button { background: #ffc107; color: black; padding: 10px; border: none; cursor: pointer; width: 100%; }
+    </style>
+</head>
+<body>
+    <h2>Обновление записей</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <form method="POST">
+        <p>Таблица: 
+            <select name="table" required>
+                <option value="">Выберите таблицу</option>
+                {% for table in tables %}
+                    <option value="{{ table }}">{{ table }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        
+        <p>Колонка: 
+            <input type="text" name="column" placeholder="name, price, email..." required>
+        </p>
+        
+        <p>Новое значение: 
+            <input type="text" name="new_value" required>
+        </p>
+        
+        <p>Режим: 
+            <select name="mode" id="mode" required>
+                <option value="single">Одиночный (по ID)</option>
+                <option value="multiple">Массовый (по списку ID)</option>
+            </select>
+        </p>
+        
+        <p>ID записи(ей): 
+            <input type="text" name="id" id="id_field" required placeholder="Например: 5">
+        </p>
+        
+        <button type="submit">Обновить</button>
+    </form>
+    
+    <p><a href="/index">На главную</a></p>
+    
+    <script>
+        const modeSelect = document.getElementById('mode');
+        const idField = document.getElementById('id_field');
+        
+        modeSelect.addEventListener('change', function() {
+            if (this.value === 'single') {
+                idField.placeholder = 'ID записи (например: 5)';
+                idField.name = 'id';
+            } else {
+                idField.placeholder = 'ID через запятую (например: 1,2,3)';
+                idField.name = 'ids';
+            }
+        });
+        
+        modeSelect.dispatchEvent(new Event('change'));
+    </script>
+</body>
+</html>

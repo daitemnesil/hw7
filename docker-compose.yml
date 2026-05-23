@@ -14,9 +14,10 @@ services:
     build: .
     volumes:
       - ./logs:/app/logs
-    env_file: .env
-    stdin_open: true  
-    tty: true
+    env_file:
+      - .env
+    ports:
+      - "5000:5000"
     depends_on:
       - db
     networks:

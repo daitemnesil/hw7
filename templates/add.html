@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Добавление записей</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 20px auto; padding: 20px; }
+        fieldset { border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        legend { font-weight: bold; }
+        .success { color: green; }
+        .error { color: red; }
+        input, select { padding: 5px; margin: 5px 0; }
+        button { background: #28a745; color: white; padding: 8px 15px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Добавление записей</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <!-- Добавление категории -->
+    <fieldset>
+        <legend>Добавить категорию</legend>
+        <form method="POST">
+            <input type="hidden" name="table" value="categories">
+            <p>Название: <input type="text" name="name" required></p>
+            <button type="submit">Добавить категорию</button>
+        </form>
+    </fieldset>
+    
+    <!-- Добавление товара -->
+    <fieldset>
+        <legend>Добавить товар</legend>
+        <form method="POST">
+            <input type="hidden" name="table" value="products">
+            <p>Категория: 
+                <select name="category_id" required>
+                    {% for cat in categories %}
+                        <option value="{{ cat[0] }}">{{ cat[1] }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+            <p>Название: <input type="text" name="name" required></p>
+            <p>Цена: <input type="number" step="0.01" name="price" required></p>
+            <button type="submit">Добавить товар</button>
+        </form>
+    </fieldset>
+    
+    <!-- Добавление клиента -->
+    <fieldset>
+        <legend>Добавить клиента</legend>
+        <form method="POST">
+            <input type="hidden" name="table" value="customers">
+            <p>ФИО: <input type="text" name="full_name" required></p>
+            <p>Email: <input type="email" name="email" required></p>
+            <button type="submit">Добавить клиента</button>
+        </form>
+    </fieldset>
+    
+    <!-- Добавление заказа -->
+    <fieldset>
+        <legend>Добавить заказ</legend>
+        <form method="POST">
+            <input type="hidden" name="table" value="orders">
+            <p>Клиент: 
+                <select name="customer_id" required>
+                    {% for cust in customers %}
+                        <option value="{{ cust[0] }}">{{ cust[1] }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+            <p>Товар: 
+                <select name="product_id" required>
+                    {% for prod in products %}
+                        <option value="{{ prod[0] }}">{{ prod[1] }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+            <button type="submit">Добавить заказ</button>
+        </form>
+    </fieldset>
+    
+    <p><a href="/index">На главную</a></p>
+</body>
+</html>

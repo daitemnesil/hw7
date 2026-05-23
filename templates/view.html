@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Просмотр таблиц</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .filter-form { margin: 20px 0; padding: 10px; background: #f0f0f0; }
+        .table-list { margin: 10px 0; }
+        .table-list a { margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Просмотр таблиц</h2>
+    
+    <div class="table-list">
+        <strong>Выберите таблицу:</strong><br>
+        {% for t in tables %}
+            <a href="?table={{ t }}">{{ t }}</a>
+        {% endfor %}
+    </div>
+    
+    <div class="filter-form">
+        <form method="GET">
+            <input type="hidden" name="table" value="{{ table }}">
+            <label>Фильтр по колонке:</label>
+            <select name="filter_col">
+                <option value="">Без фильтра</option>
+                {% for col in columns %}
+                    <option value="{{ col }}" {% if filter_col == col %}selected{% endif %}>{{ col }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="filter_val" placeholder="Значение" value="{{ filter_val }}">
+            <button type="submit">Применить фильтр</button>
+        </form>
+    </div>
+    
+    <h3>Таблица: {{ table }}</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                {% for col in columns %}
+                    <th>{{ col }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% if not data %}
+        <p>Нет данных для отображения</p>
+    {% endif %}
+    
+    <p><a href="/index">На главную</a></p>
+</body>
+</html>
